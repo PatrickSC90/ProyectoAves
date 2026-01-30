@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mapa Local – Quijos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2e8b57">
+
+
+  <style>
+    body { margin:0; font-family: Arial, sans-serif; }
+    header { background-color: #2e8b57; color: white; padding: 10px; text-align: center; }
+    #map { height: 90vh; width: 100%; }
+    .btn-back { display:block; margin:10px auto; padding:10px 20px; background-color:#2e8b57; color:white; border:none; border-radius:6px; cursor:pointer; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2 id="titulo-header">Distribución del Ave – Cantón Quijos</h2>
+</header>
+
+<div id="map"></div>
+
+<button class="btn-back" onclick="history.back()">← Regresar</button>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+  // Leer idioma activo
+  const idioma = localStorage.getItem("idioma") || "en";
+
+  // Textos según idioma
+  const textos = {
+    en: { header: "Bird Distribution – Quijos", puntos: ["Parish A", "Parish B", "Parish C"], popup: "Observation area" },
+    es: { header: "Distribución del Ave – Cantón Quijos", puntos: ["Parroquia A", "Parroquia B", "Parroquia C"], popup: "Zona de observación del ave" }
+  };
+  const t = textos[idioma];
+
+  // Actualizar título del header
+  document.getElementById("titulo-header").textContent = t.header;
+
+  // Centro aproximado de Quijos
+  const quijos = [-0.4800, -77.8800];
+  const map = L.map('map').setView(quijos, 13);
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap contributors'
+  }).addTo(map);
+
+  // Puntos de distribución local
+  const zonas = [
+    { nombre: t.puntos[0], coords: [-0.4800, -77.8800] },
+    { nombre: t.puntos[1], coords: [-0.4700, -77.8900] },
+    { nombre: t.puntos[2], coords: [-0.4900, -77.8700] }
+  ];
+
+  zonas.forEach(zona => {
+    L.circleMarker(zona.coords, {
+      radius: 8,
+      color: '#2e8b57',
+      fillColor: '#3cb371',
+      fillOpacity: 0.8
+    }).addTo(map)
+      .bindPopup(`<b>${zona.nombre}</b><br>${t.popup}`);
+  });
+</script>
+
+</body>
+</html>

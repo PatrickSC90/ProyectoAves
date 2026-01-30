@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bird Digital Guide</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4CAF50">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #e0f7fa, #ffffff);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .header {
+      text-align: center;
+      padding: 30px 20px;
+      background: linear-gradient(135deg, #2e8b57, #66bb6a);
+      color: white;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .portada-ave {
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin: 15px auto;
+      display: block;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.25);
+      transition: transform 0.5s;
+    }
+    
+    .portada-ave:hover {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .titulo-app {
+      margin: 15px 0 10px 0;
+      font-size: 2em;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .description {
+      font-size: 1.1em;
+      margin: 0 20px 25px 20px;
+      color: #e0f2f1;
+      line-height: 1.5;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .main-buttons {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      padding: 30px 20px;
+      flex-grow: 1;
+    }
+
+    .btn {
+      padding: 18px 35px;
+      font-size: 1.2em;
+      border-radius: 15px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #2e8b57, #66bb6a);
+      color: white;
+      text-decoration: none;
+      text-align: center;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.25);
+      background: linear-gradient(135deg, #66bb6a, #2e8b57);
+    }
+
+    .btn-config {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 1.6em;
+      background: rgba(255,255,255,0.2);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .btn-config:hover {
+      background: rgba(255,255,255,0.4);
+      transform: scale(1.2);
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.15), transparent 50%),
+                  radial-gradient(circle at 80% 70%, rgba(255,255,255,0.15), transparent 50%);
+      animation: float 15s infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0,0); }
+      100% { transform: translate(50px,30px); }
+    }
+
+    header, main {
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a href="opciones.html" class="btn-config" title="Settings">⚙️</a>
+    <img src="img/logo_ave.png" alt="Bird logo" class="portada-ave">
+    <h1 class="titulo-app">Bird Digital Guide</h1>
+    <p class="description">
+      Explore and learn about the birds of Quijos Canton in an interactive and educational way.
+    </p>
+  </header>
+
+  <main class="main-buttons">
+    <a href="listado.html" class="btn">See bird list</a>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const idioma = localStorage.getItem('idioma') || 'en';
+      const titulo = document.querySelector('.titulo-app');
+      const desc = document.querySelector('.description');
+      const boton = document.querySelector('.main-buttons .btn');
+      const engranaje = document.querySelector('.btn-config');
+
+      const textos = {
+        es: {
+          titulo: "Guía Digital de Aves",
+          descripcion: "Explora y aprende sobre las aves del Cantón Quijos de manera interactiva y educativa.",
+          boton: "Ver listado de aves",
+          engranaje: "Configuración"
+        },
+        en: {
+          titulo: "Bird Digital Guide",
+          descripcion: "Explore and learn about the birds of Quijos Canton in an interactive and educational way.",
+          boton: "See bird list",
+          engranaje: "Settings"
+        }
+      };
+
+      titulo.textContent = textos[idioma].titulo;
+      desc.textContent = textos[idioma].descripcion;
+      boton.textContent = textos[idioma].boton;
+      engranaje.title = textos[idioma].engranaje;
+    });
+  </script>
+  <script>
+  // Registrar Service Worker para PWA
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js')
+        .then(reg => console.log('Service Worker registrado:', reg))
+        .catch(err => console.error('Error registrando SW:', err));
+    });
+  }
+</script>
+
+</body>
+</html>
+
+
+
+
+
+

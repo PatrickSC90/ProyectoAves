@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta> charset="UTF-8">
+<title>Options</title>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2e8b57">
+
+</head>
+<body>
+
+<header class="header">
+  <h1 id="titulo">Options</h1>
+</header>
+
+<main class="main-buttons">
+  <a href="configuracion.html" class="btn" id="btnIdioma">Change language</a>
+  <button class="btn" id="btnSalir">← Back</button>
+</main>
+
+<script>
+const idioma = localStorage.getItem("idioma") || "en";
+
+if (idioma === "es") {
+  document.getElementById("titulo").textContent = "Opciones";
+  document.getElementById("btnIdioma").textContent = "Cambiar idioma";
+  document.getElementById("btnSalir").textContent = "← Regresar";
+}
+
+document.getElementById("btnSalir").onclick = () => {
+  const origen = localStorage.getItem("pagina_origen") || "index.html";
+  localStorage.removeItem("pagina_origen");
+  window.location.href = origen;
+};
+</script>
+
+</body>
+</html>
+
+
+

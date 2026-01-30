@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bird List</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2e8b57">
+
+</head>
+<body>
+  <header class="header">
+    <a href="opciones.html" class="btn-config" 
+       title="Settings"
+       onclick="localStorage.setItem('pagina_origen', 'listado.html')">
+      ⚙️
+    </a>
+    <h1 id="titulo-lista">Bird List</h1>
+  </header>
+
+  <div id="contenido"></div>
+
+  <div style="display:flex; justify-content:center; gap:15px; margin-top:20px;">
+    <button class="btn" id="btnBack" onclick="window.history.back()">← Back</button>
+    <a href="index.html" class="btn" id="btnHome">🏠 Home</a>
+  </div>
+
+  <!-- SOLO app.js - NO otros scripts -->
+  <script src="js/app.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

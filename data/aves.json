@@ -1,0 +1,566 @@
+[
+  {
+    "nombre_en": "Rufous-collared Sparrow",
+    "nombre_es": "Gorrión Cuellirrubro",
+    "cientifico": "Zonotrichia capensis",
+    "descripcion_en": "A medium sized sparrow with often peaked-looking crown, and also a medium-sized conical bill, including grey median crownstripe, with black lateral crownstripe, postocular stripe and lower edge of ear-coverts, nape and side of neck rufous (forming a rufous collard).",
+    "descripcion_es": "Gorrión de tamaño mediano con corona a menudo puntiaguda, y pico cónico de tamaño mediano, incluyendo raya gris media en la corona, con raya lateral negra en la corona, raya postocular y borde inferior de las coberteras auriculares, nuca y lado del cuello rufo (formando un collar rufo).",
+    "habitat_en": "The most common and familiar birds of the Andes, found in most habitats except forest interior, and prevalent even in large cities, this sparrow is usually found in pairs or small family groups.",
+    "habitat_es": "Una de las aves más comunes y familiares de los Andes, se encuentra en la mayoría de hábitats excepto el interior del bosque, y prevalece incluso en grandes ciudades. Este gorrión generalmente se encuentra en parejas o pequeños grupos familiares.",
+    "observacion_en": "Common in open areas around Baeza, gardens, and along roadsides of the Quijos Route (E45).",
+    "observacion_es": "Común en áreas abiertas alrededor de Baeza, jardines y bordes de carretera de la Ruta Quijos (E45).",
+    "temporada_en": "Breeds at all times of the year throughout range, but with defined seasons locally, and nesting cycles may be defined by the climatic cycles.",
+    "temporada_es": "Se reproduce durante todo el año en su rango, pero con temporadas definidas localmente, y los ciclos de anidación pueden estar definidos por los ciclos climáticos.",
+    "poblacion_en": "Status on Birdlife LC Least Concern not globally threatened.",
+    "poblacion_es": "Estado en Birdlife: Preocupación Menor, no globalmente amenazado.",
+    "imagen": "img/aves/gorrion_cuellirrubro.jpg",
+    "id_ave": 0,
+    "hotspots": [
+      {
+        "nombre_en": "Baeza Main Square",
+        "nombre_es": "Plaza Principal de Baeza",
+        "coordenadas": [-0.459167, -77.892778],
+        "descripcion_en": "Urban center with gardens and open spaces",
+        "descripcion_es": "Centro urbano con jardines y espacios abiertos",
+        "id_ave": 0
+      },
+      {
+        "nombre_en": "E45 Highway - Baeza Sector",
+        "nombre_es": "Carretera E45 - Sector Baeza",
+        "coordenadas": [-0.458889, -77.887500],
+        "descripcion_en": "Roadside areas with shrubs and grasses",
+        "descripcion_es": "Áreas de borde de carretera con arbustos y pastos",
+        "id_ave": 0
+      },
+      {
+        "nombre_en": "Quijos Valley Lodges Gardens",
+        "nombre_es": "Jardines de Lodges del Valle Quijos",
+        "coordenadas": [-0.460000, -77.880000],
+        "descripcion_en": "Garden areas of eco-lodges and accommodations",
+        "descripcion_es": "Áreas de jardines de eco-lodges y alojamientos",
+        "id_ave": 0
+      }
+    ]
+  },
+  {
+    "nombre_en": "Black-and-Chestnut Eagle",
+    "nombre_es": "Águila Pechinegra",
+    "cientifico": "Spizaetus isidori",
+    "descripcion_en": "This Eagle is large raptor, like the others closely relative eagles, it has feathered tarsi, in flight shows a very rounded silhouette with broad wings and a relatively long tail. Adult is largely black, with a chestnut chest, belly, and tarsi, a whitish patch in primary feathers and tail, yellow eyes, and a dark crest. Juvenile is mostly white on the underparts and has dark, barred flight feathers.",
+    "descripcion_es": "Esta águila es una rapaz grande, como otras águilas estrechamente relacionadas, tiene tarsos emplumados, en vuelo muestra una silueta muy redondeada con alas anchas y cola relativamente larga. El adulto es mayormente negro, con pecho, vientre y tarsos castaños, un parche blanquecino en las plumas primarias y cola, ojos amarillos y cresta oscura. El juvenil es mayormente blanco en las partes inferiores y tiene plumas de vuelo oscuras y barradas.",
+    "habitat_en": "Prefers middle-to high-elevation montane forests, usually from 1300-3000 masl, and occasionally lower to sea level or higher at up to 3500 masl, mainly associated with old-growth primary forest but also visits or even nests in secondary forest surrounded by primary.",
+    "habitat_es": "Prefiere bosques montanos de elevación media a alta, generalmente de 1300-3000 msnm, y ocasionalmente más bajo hasta el nivel del mar o más alto hasta 3500 msnm, principalmente asociado con bosque primario antiguo, pero también visita o incluso anida en bosque secundario rodeado de bosque primario.",
+    "observacion_en": "Possible sightings from high viewpoints and forest edges in national parks.",
+    "observacion_es": "Avistamientos posibles desde miradores elevados y bordes de bosque en parques nacionales.",
+    "temporada_en": "This period extends for a year, from courtship to juvenile dispersal. Clutch size is one egg. Usually a single chick per year. Only the courtship period extends for 2 or 3 months, and the incubation period extends for 51 days, and the post-fledging period extends for about 4-5 months.",
+    "temporada_es": "Este período se extiende por un año, desde el cortejo hasta la dispersión del juvenil. Tamaño de nidada: un huevo. Generalmente un solo polluelo por año. Solo el período de cortejo se extiende por 2 o 3 meses, el período de incubación se extiende por 51 días, y el período post-emplumamiento se extiende por aproximadamente 4-5 meses.",
+    "poblacion_en": "The species has been listed as globally Endangered by Birdlife International since 2014, on the basis of its declining population and small population size. The destruction of its montane forest habitat, as well as direct human persecution, are inferred to be driving a rapid and continued population decline.",
+    "poblacion_es": "La especie ha sido catalogada como En Peligro a nivel global por Birdlife International desde 2014, basándose en su población decreciente y tamaño poblacional pequeño. La destrucción de su hábitat de bosque montano, así como la persecución humana directa, se infiere que están causando un declive poblacional rápido y continuo.",
+    "imagen": "img/aves/aguila_andina.jpg",
+    "id_ave": 1,
+    "hotspots": [
+      {
+        "nombre_en": "Mirador Las Brisas",
+        "nombre_es": "Mirador Las Brisas",
+        "coordenadas": [-0.365278, -77.816667],
+        "descripcion_en": "High viewpoint with panoramic valley view",
+        "descripcion_es": "Mirador elevado con vista panorámica del valle",
+        "id_ave": 1
+      },
+      {
+        "nombre_en": "Mirador Rumi Urco",
+        "nombre_es": "Mirador Rumi Urco",
+        "coordenadas": [-0.380000, -77.795000],
+        "descripcion_en": "Rocky viewpoint with excellent visibility for raptors",
+        "descripcion_es": "Mirador rocoso con excelente visibilidad para rapaces",
+        "id_ave": 1
+      },
+      {
+        "nombre_en": "Antisana National Park - High Sector",
+        "nombre_es": "Parque Nacional Antisana - Sector Alto",
+        "coordenadas": [-0.488889, -78.141667],
+        "descripcion_en": "High elevation areas with open views",
+        "descripcion_es": "Áreas de alta elevación con vistas abiertas",
+        "id_ave": 1
+      },
+      {
+        "nombre_en": "Cayambe Coca NP - Forest Borders",
+        "nombre_es": "PN Cayambe Coca - Bordes de Bosque",
+        "coordenadas": [-0.366667, -78.133333],
+        "descripcion_en": "Forest edges and transitional zones",
+        "descripcion_es": "Bordes de bosque y zonas de transición",
+        "id_ave": 1
+      }
+    ]
+  },
+  {
+    "nombre_en": "Andean Cock-of-the-rock",
+    "nombre_es": "Gallo de la Peña Andino",
+    "cientifico": "Rupicola aequatorialis",
+    "descripcion_en": "Plumage unmistakable, bill strong, and wide at base, becoming laterally compressed towards tip, rictal bristles absent, legs and feet strong, claws large and well hooked. Adult male has distinctive crest formed by two rows of fluffy feathers, ventral surfaces of which meet along midline to form semicircular casque, bright orange head, body and majority of lesser upperwing-coverts, rest of upperwing and whole tail jet-black, except for gray tertials, iris pale dull orange-pink with yellow inner ring, bill intense golden-yellow, legs yellow.",
+    "descripcion_es": "Plumaje inconfundible, pico fuerte y ancho en la base, comprimido lateralmente hacia la punta, sin cerdas riciales, patas fuertes, garras grandes y bien enganchadas. El macho adulto tiene cresta distintiva formada por dos filas de plumas esponjosas, cuyas superficies ventrales se encuentran a lo largo de la línea media para formar un casco semicircular, cabeza, cuerpo y mayoría de las coberteras alares superiores menores de color naranja brillante, resto del ala superior y cola completa negro azabache, excepto terciarias grises, iris naranja-rosado pálido opaco con anillo interior amarillo, pico amarillo dorado intenso, patas amarillas.",
+    "habitat_en": "Especially ravines and along streams from 500-2400 masl.",
+    "habitat_es": "Especialmente barrancos y a lo largo de arroyos desde 500-2400 msnm.",
+    "observacion_en": "Best observed at leks (courtship areas) in humid ravines and near waterfalls.",
+    "observacion_es": "Mejor observado en leks (áreas de cortejo) en barrancos húmedos y cerca de cascadas.",
+    "temporada_en": "Mainly in Feb-Jul in S Colombia and laying in Aug in Ecuador.",
+    "temporada_es": "Principalmente en febrero-julio en el sur de Colombia y puesta en agosto en Ecuador.",
+    "poblacion_en": "Status on Birdlife LC Least Concern, not globally threatened.",
+    "poblacion_es": "Estado en Birdlife: Preocupación Menor, no globalmente amenazado.",
+    "imagen": "img/aves/gallo_pena_andino.jpg",
+    "id_ave": 2,
+    "hotspots": [
+      {
+        "nombre_en": "Los Nogales Farm - Ravine Area",
+        "nombre_es": "Finca Los Nogales - Área de Barranco",
+        "coordenadas": [-0.351667, -77.891667],
+        "descripcion_en": "Farm with humid ravines suitable for leks",
+        "descripcion_es": "Finca con barrancos húmedos adecuados para leks",
+        "id_ave": 2
+      },
+      {
+        "nombre_en": "Posada Campo Libre - Stream Area",
+        "nombre_es": "Posada Campo Libre - Área de Arroyo",
+        "coordenadas": [-0.361667, -77.870000],
+        "descripcion_en": "Lodge near streams and waterfall areas",
+        "descripcion_es": "Lodge cerca de arroyos y áreas de cascadas",
+        "id_ave": 2
+      },
+      {
+        "nombre_en": "Gruta Los Tayos",
+        "nombre_es": "Gruta Los Tayos",
+        "coordenadas": [-0.376667, -77.831667],
+        "descripcion_en": "Cave and ravine with perfect habitat conditions",
+        "descripcion_es": "Cueva y barranco con condiciones de hábitat perfectas",
+        "id_ave": 2
+      },
+      {
+        "nombre_en": "Rancho San Felipe Waterfall",
+        "nombre_es": "Cascada Rancho San Felipe",
+        "coordenadas": [-0.371667, -77.851667],
+        "descripcion_en": "Waterfall area with surrounding humid vegetation",
+        "descripcion_es": "Área de cascada con vegetación húmeda circundante",
+        "id_ave": 2
+      }
+    ]
+  },
+  {
+    "nombre_en": "Crested Quetzal",
+    "nombre_es": "Quetzal Crestado",
+    "cientifico": "Pharomachrus antisianus",
+    "descripcion_en": "Male with orange-yellow bill, metallic green head, with short forehead crest, iris red, plumage metallic emerald-green, with lower breast to undertail-coverts red, elongated wing-coverts and uppertail-coverts latter extended, undertail appears mostly white. Female with bill blackish to yellow head grayish brown with virtually no crest, breast brownish, undertail dark with 3 rectrices barred whitish outer webs and tips.",
+    "descripcion_es": "Macho con pico naranja-amarillo, cabeza verde metálica, con cresta frontal corta, iris rojo, plumaje verde esmeralda metálico, con pecho inferior a coberteras infracaudales rojas, coberteras alares alargadas y coberteras supracaudales extendidas, subcola aparece mayormente blanca. Hembra con pico negruzco a amarillo, cabeza marrón grisácea con prácticamente sin cresta, pecho pardusco, subcola oscura con 3 rectrices barradas con barbas externas y puntas blanquecinas.",
+    "habitat_en": "Uncommon in humid subtropical and temperate forest, edge, and wooded clearings.",
+    "habitat_es": "Poco común en bosque subtropical y templado húmedo, bordes y claros arbolados.",
+    "observacion_en": "Found in mature forests of protected reserves and lodges.",
+    "observacion_es": "Encontrado en bosques maduros de reservas protegidas y lodges.",
+    "temporada_en": "The breeding condition happens in Feb-Jun. Nest in hole in dead trees or limb.",
+    "temporada_es": "La condición reproductiva ocurre en febrero-junio. Anida en agujeros en árboles muertos o ramas.",
+    "poblacion_en": "LC Least Concern Global IUCN (2025) Red List category, not globally threatened.",
+    "poblacion_es": "Preocupación Menor en la Lista Roja UICN (2025), no globalmente amenazado.",
+    "imagen": "img/aves/quetzal_crestado.jpg",
+    "id_ave": 3,
+    "hotspots": [
+      {
+        "nombre_en": "San Isidro Lodge - Mature Forest",
+        "nombre_es": "San Isidro Lodge - Bosque Maduro",
+        "coordenadas": [-0.381667, -77.846667],
+        "descripcion_en": "Well-preserved mature cloud forest area",
+        "descripcion_es": "Área de bosque nublado maduro bien conservado",
+        "id_ave": 3
+      },
+      {
+        "nombre_en": "Wayra Reserve - Primary Forest",
+        "nombre_es": "Reserva Wayra - Bosque Primario",
+        "coordenadas": [-0.391667, -77.836667],
+        "descripcion_en": "Private reserve with excellent forest conditions",
+        "descripcion_es": "Reserva privada con excelentes condiciones forestales",
+        "id_ave": 3
+      },
+      {
+        "nombre_en": "Cabañas Tamiaju - Forest Surroundings",
+        "nombre_es": "Cabañas Tamiaju - Alrededores Boscosos",
+        "coordenadas": [-0.386667, -77.841667],
+        "descripcion_en": "Cabins surrounded by appropriate quetzal habitat",
+        "descripcion_es": "Cabañas rodeadas de hábitat apropiado para quetzales",
+        "id_ave": 3
+      },
+      {
+        "nombre_en": "El Quetzal Protected Forest",
+        "nombre_es": "Bosque Protector El Quetzal",
+        "coordenadas": [-0.396667, -77.826667],
+        "descripcion_en": "Specifically protected area for quetzal conservation",
+        "descripcion_es": "Área específicamente protegida para conservación de quetzales",
+        "id_ave": 3
+      }
+    ]
+  },
+  {
+    "nombre_en": "Andean (Highland) Motmot",
+    "nombre_es": "Momoto Andino",
+    "cientifico": "Momotus aequatorialis",
+    "descripcion_en": "Is a typical motmot in general aspects, a large bird with a stout, black bill, and a long tail with a 'racquet' tip. The body plumage over generally is green, with the discal portion of the upper surface of the tail blue. The center of the crown and a broad blue line bordering the crown, which is light blue on the fore part of the head but that becomes dark blue across the rear of the crown. There also is a short black streak on the center of the breast.",
+    "descripcion_es": "Es un momoto típico en aspectos generales, un ave grande con pico negro robusto y cola larga con punta en 'raqueta'. El plumaje corporal generalmente es verde, con la porción distal de la superficie superior de la cola azul. El centro de la corona y una línea azul ancha que bordea la corona, que es azul claro en la parte frontal de la cabeza pero se vuelve azul oscuro a través de la parte posterior de la corona. También hay una raya negra corta en el centro del pecho.",
+    "habitat_en": "Andean Motmot primarily occurs in humid montane forest, often near streams, also occurs at forest edge and in second-growth forest.",
+    "habitat_es": "El Momoto Andino ocurre principalmente en bosque montano húmedo, a menudo cerca de arroyos, también ocurre en bordes de bosque y en bosque secundario.",
+    "observacion_en": "In forest clearings and edges at mid-elevations, often near water sources.",
+    "observacion_es": "En claros y bordes de bosque en elevaciones medias, a menudo cerca de fuentes de agua.",
+    "temporada_en": "The nest apparently is not described, but presumably is a burrow in a bank, as is typical of other species of motmot.",
+    "temporada_es": "El nido aparentemente no está descrito, pero presumiblemente es una madriguera en un banco, como es típico de otras especies de momoto.",
+    "poblacion_en": "LC Least Concern Global IUCN (2025) Red List category. The Andean Motmot does not have an IUCN Red List conservation rating, as it still is classified by BirdLife International as conspecific with other members.",
+    "poblacion_es": "Preocupación Menor en la Lista Roja UICN (2025). El Momoto Andino no tiene una calificación de conservación en la Lista Roja UICN, ya que todavía está clasificado por BirdLife International como conespecífico con otros miembros.",
+    "imagen": "img/aves/momoto_andino.jpg",
+    "id_ave": 4,
+    "hotspots": [
+      {
+        "nombre_en": "Posada Campo Libre - Forest Edge",
+        "nombre_es": "Posada Campo Libre - Borde de Bosque",
+        "coordenadas": [-0.361667, -77.870000],
+        "descripcion_en": "Lodge with forest edges and stream proximity",
+        "descripcion_es": "Lodge con bordes de bosque y proximidad a arroyos",
+        "id_ave": 4
+      },
+      {
+        "nombre_en": "Los Nogales Farm - Clearing Areas",
+        "nombre_es": "Finca Los Nogales - Áreas de Claro",
+        "coordenadas": [-0.351667, -77.891667],
+        "descripcion_en": "Farm with forest clearings and edge habitats",
+        "descripcion_es": "Finca con claros de bosque y hábitats de borde",
+        "id_ave": 4
+      },
+      {
+        "nombre_en": "Río Quijos Ecolodge - Mid-elevation Trails",
+        "nombre_es": "Río Quijos Ecolodge - Senderos de Elevación Media",
+        "coordenadas": [-0.441667, -77.816667],
+        "descripcion_en": "Ecolodge with trails at optimal elevation range",
+        "descripcion_es": "Ecolodge con senderos en rango de elevación óptimo",
+        "id_ave": 4
+      }
+    ]
+  },
+  {
+    "nombre_en": "Black-banded Owl (San Isidro)",
+    "nombre_es": "Lechuza Bandeada (San Isidro)",
+    "cientifico": "Strix sp.",
+    "descripcion_en": "Still needs additional research information. Closely resembles Black-and-white and Black-banded Owls, not safely separated but no overlap. Taxonomic status unclear, appears intermediate in plumage between Black-and-white (W lowlands to slopes) and Black-banded (E lowlands), possibly only a highland population of Black-banded Owl.",
+    "descripcion_es": "Aún necesita información de investigación adicional. Se parece mucho a las Lechuzas Negra y Blanca y Bandeada, no se separa con seguridad pero no hay superposición. Estatus taxonómico poco claro, parece intermedia en plumaje entre Negra y Blanca (tierras bajas occidentales a laderas) y Bandeada (tierras bajas orientales), posiblemente solo una población de tierras altas de la Lechuza Bandeada.",
+    "habitat_en": "Locally in E subtropics at 2000 masl, forest borders and adjacent treed clearings in San Isidro region.",
+    "habitat_es": "Localmente en subtropicos orientales a 2000 msnm, bordes de bosque y claros arbolados adyacentes en la región de San Isidro.",
+    "observacion_en": "Exclusively around San Isidro Lodge. Nocturnal sightings only.",
+    "observacion_es": "Exclusivamente alrededor del San Isidro Lodge. Solo avistamientos nocturnos.",
+    "temporada_en": "Still needs additional research information.",
+    "temporada_es": "Aún necesita información de investigación adicional.",
+    "poblacion_en": "Still unknown.",
+    "poblacion_es": "Aún desconocido.",
+    "imagen": "img/aves/lechuza_san_isidro.jpg",
+    "id_ave": 5,
+    "hotspots": [
+      {
+        "nombre_en": "San Isidro Lodge - Main Grounds",
+        "nombre_es": "San Isidro Lodge - Terrenos Principales",
+        "coordenadas": [-0.381667, -77.846667],
+        "descripcion_en": "Exact location where this owl has been consistently observed",
+        "descripcion_es": "Ubicación exacta donde esta lechuza ha sido observada consistentemente",
+        "id_ave": 5
+      },
+      {
+        "nombre_en": "San Isidro - Night Observation Trail",
+        "nombre_es": "San Isidro - Sendero de Observación Nocturna",
+        "coordenadas": [-0.383333, -77.845000],
+        "descripcion_en": "Designated trail for nocturnal bird observation",
+        "descripcion_es": "Sendero designado para observación de aves nocturnas",
+        "id_ave": 5
+      }
+    ]
+  },
+  {
+    "nombre_en": "Masked Trogon",
+    "nombre_es": "Trogón Enmascarado",
+    "cientifico": "Trogon personatus",
+    "descripcion_en": "Male with yellow bill, orbital ring orange-red, face and throat blackish. Crown to upperparts and lower throat to mid-breast blue green, red below white breastband, wingpanel very finely barred black and white, uppertail coppery or brassy-green with black tip, undertail black with very narrow, almost invisible white barring and broad white tips. Female with white broken eyering, brown crown, upperparts and breast, pale red lower breast to undertail-coverts, uppertail, rufous with black tips.",
+    "descripcion_es": "Macho con pico amarillo, anillo orbital naranja-rojo, cara y garganta negruzcos. Corona a partes superiores y garganta inferior a mitad del pecho verde azulado, rojo debajo de banda pectoral blanca, panel alar finamente barrado negro y blanco, supracola cobriza o verde bronce con punta negra, subcola negra con barrado blanco muy estrecho, casi invisible y puntas blancas anchas. Hembra con anillo ocular blanco interrumpido, corona, partes superiores y pecho marrones, pecho inferior a coberteras infracaudales rojo pálido, supracola rufa con puntas negras.",
+    "habitat_en": "Fairly common in habitats similar to those occupied by Collared Trogon, but occurs mainly at higher elevations.",
+    "habitat_es": "Bastante común en hábitats similares a los ocupados por el Trogón Collarejo, pero ocurre principalmente a elevaciones más altas.",
+    "observacion_en": "On forest trails inside mature cloud forests at higher elevations.",
+    "observacion_es": "En senderos forestales dentro de bosques nublados maduros a elevaciones más altas.",
+    "temporada_en": "Birds in breeding condition nest in hole carved into half-rotten wood, in one case 3m from ground.",
+    "temporada_es": "Aves en condición reproductiva anidan en agujero tallado en madera medio podrida, en un caso a 3m del suelo.",
+    "poblacion_en": "Conservation status on Birdlife LC Least Concern Global IUCN (2025) Red List category, not globally threatened.",
+    "poblacion_es": "Estado de conservación en Birdlife: Preocupación Menor en la Lista Roja UICN (2025), no globalmente amenazado.",
+    "imagen": "img/aves/trogon_enmascarado.jpg",
+    "id_ave": 6,
+    "hotspots": [
+      {
+        "nombre_en": "San Isidro Lodge - High Elevation Trails",
+        "nombre_es": "San Isidro Lodge - Senderos de Alta Elevación",
+        "coordenadas": [-0.382500, -77.847500],
+        "descripcion_en": "Higher elevation trails within the lodge property",
+        "descripcion_es": "Senderos de mayor elevación dentro de la propiedad del lodge",
+        "id_ave": 6
+      },
+      {
+        "nombre_en": "Wayra Reserve - Cloud Forest Section",
+        "nombre_es": "Reserva Wayra - Sección de Bosque Nublado",
+        "coordenadas": [-0.392500, -77.837500],
+        "descripcion_en": "Higher elevation cloud forest area",
+        "descripcion_es": "Área de bosque nublado de mayor elevación",
+        "id_ave": 6
+      },
+      {
+        "nombre_en": "El Quetzal Protected Forest - Interior",
+        "nombre_es": "Bosque Protector El Quetzal - Interior",
+        "coordenadas": [-0.397500, -77.827500],
+        "descripcion_en": "Deep forest interior at optimal elevation",
+        "descripcion_es": "Interior profundo del bosque a elevación óptima",
+        "id_ave": 6
+      },
+      {
+        "nombre_en": "Virgin Forest Natural Reserve",
+        "nombre_es": "Reserva Natural Bosque Virgen",
+        "coordenadas": [-0.406667, -77.811667],
+        "descripcion_en": "Pristine forest at higher elevations",
+        "descripcion_es": "Bosque prístino a elevaciones más altas",
+        "id_ave": 6
+      }
+    ]
+  },
+  {
+    "nombre_en": "Golden-headed Quetzal",
+    "nombre_es": "Quetzal de Cabeza Dorada",
+    "cientifico": "Pharomachrus auriceps",
+    "descripcion_en": "Male has yellow bill, golden-bronze head, metallic golden-green upperparts sometimes appear bluish, elongated wing coverts and uppertail coverts. Female with head and breast brownish, bill brownish or greyish, tail coverts shorter, undertail with vestigial greyish-white tips.",
+    "descripcion_es": "Macho tiene pico amarillo, cabeza bronce dorada, partes superiores verde dorado metálico que a veces aparecen azuladas, coberteras alares alargadas y coberteras supracaudales. Hembra con cabeza y pecho parduscos, pico pardusco o grisáceo, coberteras de la cola más cortas, subcola con puntas blanquecino-grisáceas vestigiales.",
+    "habitat_en": "Fairly common in humid forest, edge, and clearings from foothills to the temperate zone.",
+    "habitat_es": "Bastante común en bosque húmedo, bordes y claros desde piedemonte hasta la zona templada.",
+    "observacion_en": "In mid-elevation forests with fruit trees, similar to other quetzal species.",
+    "observacion_es": "En bosques de elevación media con árboles frutales, similar a otras especies de quetzal.",
+    "temporada_en": "Female seen in tree hole, nest close to May in Ecuador.",
+    "temporada_es": "Hembra vista en agujero de árbol, nido cerca de mayo en Ecuador.",
+    "poblacion_en": "LC Least Concern Global IUCN (2025) Red List category, not globally threatened.",
+    "poblacion_es": "Preocupación Menor en la Lista Roja UICN (2025), no globalmente amenazado.",
+    "imagen": "img/aves/quetzal_cabeza_dorada.jpg",
+    "id_ave": 7,
+    "hotspots": [
+      {
+        "nombre_en": "San Isidro Lodge - Fruit Tree Areas",
+        "nombre_es": "San Isidro Lodge - Áreas con Árboles Frutales",
+        "coordenadas": [-0.381667, -77.846667],
+        "descripcion_en": "Areas with fruiting trees attractive to quetzals",
+        "descripcion_es": "Áreas con árboles frutales atractivos para quetzales",
+        "id_ave": 7
+      },
+      {
+        "nombre_en": "Río Quijos Ecolodge - Forest Trails",
+        "nombre_es": "Río Quijos Ecolodge - Senderos Forestales",
+        "coordenadas": [-0.441667, -77.816667],
+        "descripcion_en": "Ecolodge with trails through appropriate habitat",
+        "descripcion_es": "Ecolodge con senderos a través de hábitat apropiado",
+        "id_ave": 7
+      },
+      {
+        "nombre_en": "Wayra Reserve - Mid-elevation Forest",
+        "nombre_es": "Reserva Wayra - Bosque de Elevación Media",
+        "coordenadas": [-0.391667, -77.836667],
+        "descripcion_en": "Reserve section at optimal elevation range",
+        "descripcion_es": "Sección de reserva en rango de elevación óptimo",
+        "id_ave": 7
+      },
+      {
+        "nombre_en": "Cabañas Tamiaju - Surrounding Woods",
+        "nombre_es": "Cabañas Tamiaju - Bosques Circundantes",
+        "coordenadas": [-0.386667, -77.841667],
+        "descripcion_en": "Wooded areas around the cabins",
+        "descripcion_es": "Áreas boscosas alrededor de las cabañas",
+        "id_ave": 7
+      }
+    ]
+  },
+  {
+    "nombre_en": "Russet-backed Oropendola",
+    "nombre_es": "Oropéndola de Lomo Rojizo",
+    "cientifico": "Psarocolius angustifrons",
+    "descripcion_en": "Has head olivaceous-brown, body brown with russet tinge, becoming pale russet-brown on rump to uppertail-coverts, central rectrices dusky brown, rest yellow, outer rectrices with dusk-brown, bill blackish, legs blackish. Sexes similar but female much smaller and lacks elongated nuchal feathers.",
+    "descripcion_es": "Tiene cabeza marrón oliváceo, cuerpo marrón con tinte rojizo, volviéndose marrón rojizo pálido en la rabadilla a coberteras supracaudales, rectrices centrales marrón oscuro, resto amarillo, rectrices externas con marrón oscuro, pico negruzco, patas negruzcas. Sexos similares pero hembra mucho más pequeña y carece de plumas nucales alargadas.",
+    "habitat_en": "Occurs mostly in floodplain-forest (Várzea) along 'white-water' rivers, such as the Putumayo, Napo, Marañon-Amazonas and Ucayali, found in the earlier arboreal stages of riverine forest, particularly in Cecropia stands, and around oxbow lakes, but invades clearings in mature forest.",
+    "habitat_es": "Ocurre principalmente en bosque de llanura aluvial (Várzea) a lo largo de ríos de 'agua blanca', como el Putumayo, Napo, Marañón-Amazonas y Ucayali, encontrado en las primeras etapas arbóreas del bosque ribereño, particularmente en rodales de Cecropia, y alrededor de lagos en herradura, pero invade claros en bosque maduro.",
+    "observacion_en": "In tall trees along rivers and forest edges, often in colonies.",
+    "observacion_es": "En árboles altos a lo largo de ríos y bordes de bosque, a menudo en colonias.",
+    "temporada_en": "They build the nest around Jun-Jul.",
+    "temporada_es": "Construyen el nido alrededor de junio-julio.",
+    "poblacion_en": "Not globally threatened (Least Concern). Generally common in lowlands; uncommon to locally common in Andes.",
+    "poblacion_es": "No globalmente amenazada (Preocupación Menor). Generalmente común en tierras bajas; poco común a localmente común en los Andes.",
+    "imagen": "img/aves/oropendola_lomo_rojizo.jpg",
+    "id_ave": 8,
+    "hotspots": [
+      {
+        "nombre_en": "San Alfonso Farm - Riverine Trees",
+        "nombre_es": "Finca San Alfonso - Árboles Ribereños",
+        "coordenadas": [-0.426667, -77.826667],
+        "descripcion_en": "Farm with tall trees suitable for colony nesting",
+        "descripcion_es": "Finca con árboles altos adecuados para anidación colonial",
+        "id_ave": 8
+      },
+      {
+        "nombre_en": "Río Quijos - Middle Section",
+        "nombre_es": "Río Quijos - Sección Media",
+        "coordenadas": [-0.430000, -77.820000],
+        "descripcion_en": "River section with emergent trees for nesting",
+        "descripcion_es": "Sección del río con árboles emergentes para anidación",
+        "id_ave": 8
+      },
+      {
+        "nombre_en": "Río Quijos Ecolodge - Riverside",
+        "nombre_es": "Río Quijos Ecolodge - Orilla del Río",
+        "coordenadas": [-0.442500, -77.817500],
+        "descripcion_en": "Specific riverside area with colony sites",
+        "descripcion_es": "Área específica de orilla del río con sitios de colonia",
+        "id_ave": 8
+      }
+    ]
+  },
+  {
+    "nombre_en": "Green (Inca) Jay",
+    "nombre_es": "Urraca Verde Inca",
+    "cientifico": "Cyanocorax yncas",
+    "descripcion_en": "Similar size to other jays, with stout body and broad, rounded wings. With black face and bill, blue moustachial, eyebrowed and bushy front, with crown, bright green upperparts, bright yellow underparts, tail yellow below, green above, seen in small groups.",
+    "descripcion_es": "Tamaño similar a otras urracas, con cuerpo robusto y alas anchas y redondeadas. Con cara y pico negros, bigotera azul, frente cejuda y tupida, con corona, partes superiores verde brillante, partes inferiores amarillo brillante, cola amarilla debajo, verde arriba, vista en pequeños grupos.",
+    "habitat_en": "Subtropics on E Andean slope from 1300-2200 masl, to 700 masl in extreme SE, montane forest, woodland borders.",
+    "habitat_es": "Subtropicos en la vertiente oriental andina desde 1300-2200 msnm, hasta 700 msnm en el extremo sureste, bosque montano, bordes de bosque.",
+    "observacion_en": "In noisy flocks at forest edges and semi-open areas.",
+    "observacion_es": "En bandadas ruidosas en bordes de bosque y áreas semiabiertas.",
+    "temporada_en": "Nests are built in dense foliage with several supporting branches or near the trunk of a tree.",
+    "temporada_es": "Los nidos se construyen en follaje denso con varias ramas de apoyo o cerca del tronco de un árbol.",
+    "poblacion_en": "Conservation status on Birdlife LC Least Concern.",
+    "poblacion_es": "Estado de conservación en Birdlife: Preocupación Menor.",
+    "imagen": "img/aves/urraca_verde.jpg",
+    "id_ave": 9,
+    "hotspots": [
+      {
+        "nombre_en": "Los Nogales Farm - Forest Borders",
+        "nombre_es": "Finca Los Nogales - Bordes de Bosque",
+        "coordenadas": [-0.351667, -77.891667],
+        "descripcion_en": "Farm with excellent forest edge habitat",
+        "descripcion_es": "Finca con excelente hábitat de borde de bosque",
+        "id_ave": 9
+      },
+      {
+        "nombre_en": "El Oasis Farm - Semi-open Areas",
+        "nombre_es": "Finca El Oasis - Áreas Semiabiertas",
+        "coordenadas": [-0.366667, -77.876667],
+        "descripcion_en": "Farm with clearings and edge vegetation",
+        "descripcion_es": "Finca con claros y vegetación de borde",
+        "id_ave": 9
+      },
+      {
+        "nombre_en": "Los Cipreses Farm - Agricultural Edges",
+        "nombre_es": "Finca Los Cipreses - Bordes Agrícolas",
+        "coordenadas": [-0.356667, -77.886667],
+        "descripcion_en": "Farm with agricultural-forest interfaces",
+        "descripcion_es": "Finca con interfaces agrícola-forestales",
+        "id_ave": 9
+      },
+      {
+        "nombre_en": "El Madrigal Farm - Secondary Forest",
+        "nombre_es": "Finca El Madrigal - Bosque Secundario",
+        "coordenadas": [-0.371667, -77.866667],
+        "descripcion_en": "Farm with secondary growth and edges",
+        "descripcion_es": "Finca con crecimiento secundario y bordes",
+        "id_ave": 9
+      }
+    ]
+  },
+  {
+    "nombre_en": "Southern Lapwing",
+    "nombre_es": "Avefría Tero",
+    "cientifico": "Vanellus chilensis",
+    "descripcion_en": "Easily can be recognized. It is a larger plover, common both to rural and urban areas. The filamentous crest, black face and black patch, its alarm call, very aggressive mobbing behavior, and wing spurs make it a well-known species.",
+    "descripcion_es": "Fácilmente puede ser reconocida. Es un chorlito más grande, común tanto en áreas rurales como urbanas. La cresta filamentosa, cara negra y parche negro, su llamado de alarma, comportamiento de acoso muy agresivo y espolones en las alas la hacen una especie bien conocida.",
+    "habitat_en": "Occurs in grassland habitats. Southern Lapwings can be found on the coastline, near bodies of water, and even inland, away from major bodies of water.",
+    "habitat_es": "Ocurre en hábitats de pastizales. Las Avefrías Tero pueden encontrarse en la costa, cerca de cuerpos de agua, e incluso tierra adentro, lejos de cuerpos de agua principales.",
+    "observacion_en": "Common in open fields and pastures throughout the valley.",
+    "observacion_es": "Común en campos abiertos y pastizales a lo largo del valle.",
+    "temporada_en": "From central Brazil is related to the timing of rainy season between Aug-Dec, in Ecuador is still unknown.",
+    "temporada_es": "Desde el centro de Brasil está relacionado con el momento de la temporada de lluvias entre agosto-diciembre, en Ecuador aún se desconoce.",
+    "poblacion_en": "Still unknown.",
+    "poblacion_es": "Aún desconocido.",
+    "imagen": "img/aves/avefria_tero.jpg",
+    "id_ave": 10,
+    "hotspots": [
+      {
+        "nombre_en": "Fields South of Baeza",
+        "nombre_es": "Campos al Sur de Baeza",
+        "coordenadas": [-0.470000, -77.895000],
+        "descripcion_en": "Extensive pasture and agricultural lands",
+        "descripcion_es": "Extensas tierras de pastoreo y agrícolas",
+        "id_ave": 10
+      },
+      {
+        "nombre_en": "Quijos Valley Open Plains",
+        "nombre_es": "Llanuras Abiertas del Valle Quijos",
+        "coordenadas": [-0.450000, -77.850000],
+        "descripcion_en": "Open valley areas with grassland habitats",
+        "descripcion_es": "Áreas abiertas del valle con hábitats de pastizales",
+        "id_ave": 10
+      },
+      {
+        "nombre_en": "Agricultural Areas near Santa Rosa",
+        "nombre_es": "Áreas Agrícolas cerca de Santa Rosa",
+        "coordenadas": [-0.426667, -77.846667],
+        "descripcion_en": "Farming areas with suitable lapwing habitat",
+        "descripcion_es": "Áreas de cultivo con hábitat adecuado para avefrías",
+        "id_ave": 10
+      }
+    ]
+  },
+  {
+    "nombre_en": "Torrent Duck",
+    "nombre_es": "Pato Torrentero",
+    "cientifico": "Merganetta armata",
+    "descripcion_en": "Torrent Duck is a monotypic Andean endemic specialist of cold mountain streams. Sexually dimorphic, males show considerable geographic variation in head patterning whereas females appear similar throughout their range. Virtually sedentary, the Torrent Duck remains close to its mate throughout its reproductive life, but young birds will range widely before establishing a territory.",
+    "descripcion_es": "El Pato Torrentero es un especialista endémico andino monotípico de arroyos fríos de montaña. Sexualmente dimórfico, los machos muestran variación geográfica considerable en el patrón de la cabeza mientras que las hembras aparecen similares en todo su rango. Virtualmente sedentario, el Pato Torrentero permanece cerca de su pareja durante toda su vida reproductiva, pero las aves jóvenes se dispersan ampliamente antes de establecer un territorio.",
+    "habitat_en": "From Andean foothills to highlands locally higher, fast-flowing rocky rivers and streams.",
+    "habitat_es": "Desde piedemonte andino hasta tierras altas localmente más altas, ríos y arroyos rocosos de flujo rápido.",
+    "observacion_en": "In fast-flowing rivers in high mountain areas, often perched on rocks.",
+    "observacion_es": "En ríos de corriente rápida en zonas altas de montaña, a menudo posado en rocas.",
+    "temporada_en": "They build their nests in crevices among rocks or trees in river banks, and the female incubates an average of three to four eggs.",
+    "temporada_es": "Construyen sus nidos en grietas entre rocas o árboles en bancos de ríos, y la hembra incuba un promedio de tres a cuatro huevos.",
+    "poblacion_en": "LC Least Concern Global IUCN (2025) Red List category, while not being considered threatened globally.",
+    "poblacion_es": "Preocupación Menor en la Lista Roja UICN (2025), aunque no se considera amenazado globalmente.",
+    "imagen": "img/aves/pato_torrentero.jpg",
+    "id_ave": 11,
+    "hotspots": [
+      {
+        "nombre_en": "Oyacachi - Oyacachi River",
+        "nombre_es": "Oyacachi - Río Oyacachi",
+        "coordenadas": [-0.116667, -78.066667],
+        "descripcion_en": "Cold, fast-flowing river in high Andean valley",
+        "descripcion_es": "Río frío de corriente rápida en valle andino alto",
+        "id_ave": 11
+      },
+      {
+        "nombre_en": "Cayambe Coca NP - Papallacta River Section",
+        "nombre_es": "PN Cayambe Coca - Sección Río Papallacta",
+        "coordenadas": [-0.366667, -78.133333],
+        "descripcion_en": "Protected river section with optimal habitat",
+        "descripcion_es": "Sección de río protegida con hábitat óptimo",
+        "id_ave": 11
+      },
+      {
+        "nombre_en": "Papallacta - Antisana River Rapids",
+        "nombre_es": "Papallacta - Rápidos del Río Antisana",
+        "coordenadas": [-0.383333, -78.150000],
+        "descripcion_en": "Area with rapids and rocky river sections",
+        "descripcion_es": "Área con rápidos y secciones rocosas del río",
+        "id_ave": 11
+      },
+      {
+        "nombre_en": "Río Quijos Upper Section",
+        "nombre_es": "Sección Superior del Río Quijos",
+        "coordenadas": [-0.400000, -77.950000],
+        "descripcion_en": "Upper reaches of Quijos River with fast currents",
+        "descripcion_es": "Partes superiores del Río Quijos con corrientes rápidas",
+        "id_ave": 11
+      }
+    ]
+  }
+]

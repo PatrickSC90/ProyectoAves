@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Settings</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="header">
+  <h1 id="titulo">Settings</h1>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2e8b57">
+
+</header>
+
+<main class="main-buttons">
+  <p id="textoIdioma">Choose language</p>
+
+  <button class="btn" onclick="cambiarIdioma('es')" id="btnEs">Spanish</button>
+  <button class="btn" onclick="cambiarIdioma('en')" id="btnEn">English</button>
+  <button class="btn" onclick="salir()" id="btnCancel">Cancel</button>
+</main>
+
+<script>
+const textos = {
+  en: {
+    titulo: "Settings",
+    texto: "Choose language",
+    btnEs: "Spanish",
+    btnEn: "English",
+    cancelar: "Cancel",
+    confirmar: "Do you want to change the language?",
+    exito: "Language changed successfully"
+  },
+  es: {
+    titulo: "Configuración",
+    texto: "Selecciona el idioma",
+    btnEs: "Español",
+    btnEn: "Inglés",
+    cancelar: "Cancelar",
+    confirmar: "¿Deseas cambiar el idioma?",
+    exito: "Idioma cambiado con éxito"
+  }
+};
+
+let idiomaActual = localStorage.getItem("idioma") || "en";
+
+function aplicarIdioma() {
+  const t = textos[idiomaActual];
+  document.documentElement.lang = idiomaActual;
+  document.getElementById("titulo").textContent = t.titulo;
+  document.getElementById("textoIdioma").textContent = t.texto;
+  document.getElementById("btnEs").textContent = t.btnEs;
+  document.getElementById("btnEn").textContent = t.btnEn;
+  document.getElementById("btnCancel").textContent = t.cancelar;
+}
+
+aplicarIdioma();
+
+function cambiarIdioma(nuevo) {
+  if (!confirm(textos[idiomaActual].confirmar)) {
+    salir(); // cancelar
+    return;
+  }
+
+  localStorage.setItem("idioma", nuevo);
+  idiomaActual = nuevo;
+  aplicarIdioma();
+  alert(textos[nuevo].exito);
+  salir();
+}
+
+function salir() {
+  const origen = localStorage.getItem("pagina_origen") || "index.html";
+  localStorage.removeItem("pagina_origen");
+  window.location.href = origen;
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+

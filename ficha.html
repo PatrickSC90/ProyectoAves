@@ -1,299 +1,240 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bird Info</title>
+<title>Ficha del Ave</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2e8b57">
+
 
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css" />
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap');
-
-body {
-  margin:0; 
-  font-family:'Poppins', sans-serif; 
-  background:linear-gradient(to bottom,#e0f7fa,#ffffff); 
-  color:#333;
-}
-
-.header { 
-  position:relative; 
-  padding:15px 20px; 
-  background:linear-gradient(135deg,#2e8b57,#66bb6a); 
-  color:white; 
-  border-bottom-left-radius:20px; 
-  border-bottom-right-radius:20px; 
-  box-shadow:0 5px 15px rgba(0,0,0,0.2); 
-  text-align:center; 
-}
-
+body { margin:0; font-family:'Poppins', sans-serif; background:linear-gradient(to bottom,#e0f7fa,#ffffff); color:#333; }
+.header { position:relative; padding:15px 20px; background:linear-gradient(135deg,#2e8b57,#66bb6a); color:white; border-bottom-left-radius:20px; border-bottom-right-radius:20px; box-shadow:0 5px 15px rgba(0,0,0,0.2); text-align:center; }
 .header h1 { margin:0; font-size:1.8em; font-weight:700; }
-
-.btn-config { 
-  position:absolute; top:15px; right:15px; 
-  font-size:1.6em; 
-  background:rgba(255,255,255,0.2); 
-  border:none; 
-  border-radius:50%; 
-  padding:8px 12px; 
-  cursor:pointer; 
-  transition:transform 0.3s, background 0.3s; 
-  z-index:10; 
-}
+.btn-config { position:absolute; top:15px; right:15px; font-size:1.6em; background:rgba(255,255,255,0.2); border:none; border-radius:50%; padding:8px 12px; cursor:pointer; transition:transform 0.3s, background 0.3s; z-index:10; }
 .btn-config:hover { background:rgba(255,255,255,0.4); transform:scale(1.2); }
 
-.ficha { 
-  max-width:700px; 
-  margin:25px auto; 
-  background:white; 
-  padding:20px 25px; 
-  border-radius:15px; 
-  box-shadow:0 8px 20px rgba(0,0,0,0.15); 
-}
-.ficha h2 { 
-  text-align:center; 
-  margin-bottom:15px; 
-  font-weight:700; 
-  color:#2e8b57; 
-}
-.ficha img { 
-  width:90%; 
-  max-width:400px; 
-  display:block; 
-  margin:0 auto 15px auto; 
-  border-radius:12px; 
-  box-shadow:0 5px 15px rgba(0,0,0,0.2); 
-  transition:transform 0.3s; 
-}
-.ficha img:hover { transform:scale(1.05); }
+.ficha { max-width:700px; margin:25px auto; background:white; padding:20px 25px; border-radius:15px; box-shadow:0 8px 20px rgba(0,0,0,0.15); }
+.ficha h2 { text-align:center; margin-bottom:15px; font-weight:700; color:#2e8b57; }
+.ficha img { width:90%; max-width:400px; display:block; margin:0 auto 15px auto; border-radius:12px; box-shadow:0 5px 15px rgba(0,0,0,0.2); }
 .ficha p { margin:6px 0; line-height:1.4; font-size:0.95em; }
+.ficha .btn { padding:10px 20px; border-radius:12px; margin:5px; background:linear-gradient(135deg,#2e8b57,#66bb6a); color:white; font-size:1em; cursor:pointer; box-shadow:0 5px 15px rgba(0,0,0,0.2); }
+.ficha .btn:hover { transform:translateY(-3px); box-shadow:0 8px 20px rgba(0,0,0,0.25); background:linear-gradient(135deg,#66bb6a,#2e8b57); }
+.ficha .btn:disabled { background:#a5d6a7; cursor:not-allowed; box-shadow:none; }
 
-.ficha .btn { 
-  padding:10px 20px; 
-  border-radius:12px; 
-  margin:5px; 
-  background:linear-gradient(135deg,#2e8b57,#66bb6a); 
-  color:white; 
-  font-size:1em; 
-  cursor:pointer; 
-  box-shadow:0 5px 15px rgba(0,0,0,0.2); 
-  transition:transform 0.3s, background 0.3s, box-shadow 0.3s; 
-}
-.ficha .btn:hover { 
-  transform:translateY(-3px); 
-  box-shadow:0 8px 20px rgba(0,0,0,0.25); 
-  background:linear-gradient(135deg,#66bb6a,#2e8b57); 
-}
-.ficha .btn:disabled { 
-  background:#a5d6a7; 
-  cursor:not-allowed; 
-  box-shadow:none; 
-}
-
-.botones-nav { 
-  display:flex; 
-  justify-content:center; 
-  gap:10px; 
-  margin:15px 0; 
-  flex-wrap:wrap; 
-}
-
-#mapaHotspots { 
-  display:none; 
-  height:350px; 
-  width:90%; 
-  max-width:700px; 
-  margin:15px auto; 
-  border-radius:12px; 
-  box-shadow:0 8px 20px rgba(0,0,0,0.15); 
-}
-#opcionesMapa { 
-  display:none; 
-  text-align:center; 
-  margin-bottom:10px; 
-}
-#opcionesMapa .btn { margin:5px; }
-
-#mapLegend { 
-  width:90%; 
-  max-width:700px; 
-  margin:10px auto; 
-  background:rgba(255,255,255,0.9); 
-  padding:10px; 
-  border-radius:10px; 
-  box-shadow:0 2px 10px rgba(0,0,0,0.2); 
-  font-size:0.85em; 
-  display:none; 
-}
-#mapLegend span { display:inline-block; margin-right:15px; }
-#mapLegend img { vertical-align:middle; width:20px; height:34px; }
-#mapLegend .ruta { display:inline-block; width:30px; height:4px; background:green; margin-left:5px; vertical-align:middle; }
+.botones-nav { display:flex; justify-content:center; gap:10px; margin:15px 0; flex-wrap:wrap; }
+#mapaHotspots { height:400px; width:90%; max-width:700px; margin:15px auto; border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,0.15); display:none; }
+#mapLegend { width:90%; max-width:700px; margin:10px auto; background:rgba(255,255,255,0.9); padding:10px; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,0.2); font-size:0.85em; text-align:left; }
+#mapLegend span { display:inline-block; margin-right:15px; vertical-align:middle; }
+#mapLegend .color-box { width:15px; height:15px; border-radius:50%; display:inline-block; margin-right:5px; }
+.map-instructions { font-size:0.85em; color:#555; margin-top:5px; }
 </style>
 </head>
 <body>
 
 <header class="header">
-  <h1 id="titulo-header">Bird Info</h1>
+  <h1 id="titulo-header">Ficha del Ave</h1>
   <a href="opciones.html" class="btn-config" title="Settings" onclick="localStorage.setItem('pagina_origen', window.location.pathname + window.location.search)">⚙️</a>
 </header>
 
 <div id="contenido"></div>
 
-<div id="mapLegend">
-  <strong>Leyenda:</strong>
-  <img src="img/icons/marker-icon-blue.png"> Punto de observación
-  <img src="img/icons/marker-icon-red.png"> Nido / Área clave
-  <span>Ruta principal <span class="ruta"></span></span>
+<div style="text-align:center; margin:15px 0;">
+  <button class="btn" id="btnMapa"></button>
+  <div id="opcionesMapa" style="display:none; margin-top:10px;">
+    <button class="btn" id="btnQuijos"></button>
+    <button class="btn" id="btnNapo"></button>
+    <button class="btn" id="btnOcultarmapa"></button>
+  </div>
 </div>
 
+<div id="mapaHotspots"></div>
+<div id="mapLegend"></div>
+<div class="map-instructions" id="mapInstructions"></div>
+
 <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+
 <script>
 document.addEventListener("DOMContentLoaded", () => {
+
   const contenido = document.getElementById("contenido");
-  const idioma = localStorage.getItem("idioma") || "en";
+  const idioma = localStorage.getItem("idioma") || "es";
+
   const textos = {
-    es:{ titulo:"Ficha del Ave", verMapa:"🗺️ Ver mapa de distribución", next:"Siguiente", prev:"Anterior", back:"← Volver a la lista" },
-    en:{ titulo:"Bird Info", verMapa:"🗺️ View map", next:"Next", prev:"Previous", back:"← Back to list" }
+    es:{
+      titulo:"Ficha del Ave",
+      next:"Siguiente →",
+      prev:"← Anterior",
+      back:"← Volver al listado",
+      observacion:"Punto de observación",
+      nido:"Nido / Área clave",
+      ruta:"Ruta principal",
+      breeding:"Temporada de cría",
+      conservation:"Estado de conservación",
+      habitat:"Hábitat",
+      description:"Descripción",
+      scientific:"Nombre científico",
+      common:"Nombre común",
+      mapaQuijos:"🗺️ Mapa de Quijos",
+      mapaNapo:"🌎 Mapa de Napo",
+      btnMostrarMapa:"🗺️ Ver mapa de distribución",
+      btnCerrarMapa:"❌ Cerrar mapa",
+      leyenda:"Leyenda",
+      instrucciones:"Usa el mapa pinchando en los puntos para ver información de cada ave."
+    },
+    en:{
+      titulo:"Bird Info",
+      next:"Next →",
+      prev:"← Previous",
+      back:"← Back to list",
+      observacion:"Observation point",
+      nido:"Nest / Key area",
+      ruta:"Main route",
+      breeding:"Breeding season",
+      conservation:"Conservation status",
+      habitat:"Habitat",
+      description:"Description",
+      scientific:"Scientific name",
+      common:"Common name",
+      mapaQuijos:"🗺️ Quijos Map",
+      mapaNapo:"🌎 Napo Map",
+      btnMostrarMapa:"🗺️ Show distribution map",
+      btnCerrarMapa:"❌ Close map",
+      leyenda:"Legend",
+      instrucciones:"Use the map by clicking on the points to view information for each bird."
+    }
   };
+
   const t = textos[idioma];
+
+  // Ajustar títulos de botones según idioma
+  document.getElementById("btnMapa").textContent = t.btnMostrarMapa;
+  document.getElementById("btnQuijos").textContent = t.mapaQuijos;
+  document.getElementById("btnNapo").textContent = t.mapaNapo;
+  document.getElementById("btnOcultarmapa").textContent = t.btnCerrarMapa;
+
+  document.getElementById("mapInstructions").textContent = t.instrucciones;
 
   const params = new URLSearchParams(window.location.search);
   const id = parseInt(params.get("id"));
+  let mapaActual = null;
 
-  fetch("data/aves.json")
-    .then(res=>res.json())
-    .then(aves=>{
-      const ave = aves.find(a => a.id_ave === id);
-      if (!ave) {
-        contenido.innerHTML = `<p>${idioma==="es"?"Ave no encontrada":"Bird not found"}</p>`;
-        return;
-      }
+  fetch("data/aves.json").then(res=>res.json()).then(aves=>{
+    const ave = aves.find(a=>a.id_ave===id);
+    if(!ave){ contenido.innerHTML=`<p>${idioma==="es"?"Ave no encontrada":"Bird not found"}</p>`; return; }
 
-      document.getElementById("titulo-header").textContent = t.titulo;
+    document.getElementById("titulo-header").textContent = t.titulo;
 
-      contenido.innerHTML=`
-        <div class="ficha">
-          <h2>${idioma==="es"?ave.nombre_es:ave.nombre_en}</h2>
-          <div style="text-align:center; margin:15px 0;">
-            <img src="${ave.imagen}" alt="${idioma==="es"?ave.nombre_es:ave.nombre_en}" onerror="this.src='img/aves/default.jpg';">
-          </div>
-          <p><strong>${idioma==="es"?"Nombre científico":"Scientific name"}:</strong> ${ave.cientifico}</p>
-          <p><strong>${idioma==="es"?"Nombre común":"Common name"}:</strong> ${idioma==="es"?ave.nombre_es:ave.nombre_en}</p>
-          <p><strong>${idioma==="es"?"Descripción":"Description"}:</strong> ${idioma==="es"?ave.descripcion_es:ave.descripcion_en}</p>
-          <p><strong>${idioma==="es"?"Hábitat":"Habitat"}:</strong> ${idioma==="es"?ave.habitat_es:ave.habitat_en}</p>
-          <p><strong>${idioma==="es"?"Temporada de reproducción":"Breeding season"}:</strong> ${idioma==="es"?ave.temporada_es:ave.temporada_en}</p>
-          <p><strong>${idioma==="es"?"Estatus de conservación":"Conservation status"}:</strong> ${idioma==="es"?ave.poblacion_es:ave.poblacion_en}</p>
-
-          <div class="botones-nav">
-            <button id="btnPrev" class="btn">${t.prev}</button>
-            <button id="btnBack" class="btn">${t.back}</button>
-            <button id="btnNext" class="btn">${t.next}</button>
-          </div>
-
-          <button class="btn" id="btnMapa">${t.verMapa}</button>
-
-          <div id="opcionesMapa">
-            <button class="btn" id="btnQuijos">🗺️ ${idioma==="es"?"Mapa de Quijos":"Quijos Map"}</button>
-            <button class="btn" id="btnNapo">🌎 ${idioma==="es"?"Mapa Napo":"Napo Map"}</button>
-            <button class="btn" id="btnOcultarmapa">❌ ${idioma==="es"?"Cerrar mapa":"Close Map"}</button>
-          </div>
-
-          <div id="mapaHotspots"></div>
+    contenido.innerHTML=`
+      <div class="ficha">
+        <h2>${idioma==="es"?ave.nombre_es:ave.nombre_en}</h2>
+        <div style="text-align:center; margin:15px 0;">
+          <img src="${ave.imagen}" alt="${idioma==="es"?ave.nombre_es:ave.nombre_en}" onerror="this.src='img/aves/default.jpg';">
         </div>
-      `;
+        <p><strong>${t.scientific}:</strong> ${ave.cientifico}</p>
+        <p><strong>${t.common}:</strong> ${idioma==="es"?ave.nombre_es:ave.nombre_en}</p>
+        <p><strong>${t.description}:</strong> ${idioma==="es"?ave.descripcion_es:ave.descripcion_en}</p>
+        <p><strong>${t.habitat}:</strong> ${idioma==="es"?ave.habitat_es:ave.habitat_en}</p>
+        <p><strong>${t.breeding}:</strong> ${idioma==="es"?ave.temporada_es || "Información no disponible":ave.temporada_en || "Information not available"}</p>
+        <p><strong>${t.conservation}:</strong> ${idioma==="es"?ave.poblacion_es || "Información no disponible":ave.poblacion_en || "Information not available"}</p>
 
-      // Navegación
-      document.getElementById("btnPrev").onclick = () => { if(id>0) window.location.href=`ficha.html?id=${id-1}`; };
-      document.getElementById("btnNext").onclick = () => { if(id<aves.length-1) window.location.href=`ficha.html?id=${id+1}`; };
-      if(id<=0) document.getElementById("btnPrev").disabled = true;
-      if(id>=aves.length-1) document.getElementById("btnNext").disabled = true;
-      document.getElementById("btnBack").onclick = () => { window.location.href="listado.html"; };
+        <div class="botones-nav">
+          <button id="btnPrev" class="btn">${t.prev}</button>
+          <button id="btnBack" class="btn">${t.back}</button>
+          <button id="btnNext" class="btn">${t.next}</button>
+        </div>
+      </div>
+    `;
 
-      // Mostrar/ocultar panel de mapas
-      document.getElementById("btnMapa").onclick = () => {
-        const panel = document.getElementById("opcionesMapa");
-        panel.style.display = panel.style.display==="none"?"block":"none";
-        document.getElementById("mapLegend").style.display = panel.style.display;
-      };
+    const idx = aves.findIndex(a=>a.id_ave===id);
+    document.getElementById("btnPrev").onclick = ()=>{ if(idx>0) window.location.href=`ficha.html?id=${aves[idx-1].id_ave}`; };
+    document.getElementById("btnNext").onclick = ()=>{ if(idx<aves.length-1) window.location.href=`ficha.html?id=${aves[idx+1].id_ave}`; };
+    if(idx<=0) document.getElementById("btnPrev").disabled=true;
+    if(idx>=aves.length-1) document.getElementById("btnNext").disabled=true;
+    document.getElementById("btnBack").onclick = ()=>{ window.location.href="listado.html"; };
 
-      let mapaActual = null;
+    // Botones mapa
+    document.getElementById("btnMapa").onclick = ()=>{ 
+      const panel=document.getElementById("opcionesMapa"); 
+      panel.style.display = panel.style.display==="none"?"block":"none"; 
+    };
+    document.getElementById("btnOcultarmapa").onclick = ()=>{
+      document.getElementById("opcionesMapa").style.display="none";
+      document.getElementById("mapaHotspots").style.display="none";
+      if(mapaActual){ mapaActual.remove(); mapaActual=null; }
+    };
+    document.getElementById("btnQuijos").onclick = ()=>mostrarMapa("quijos", ave);
+    document.getElementById("btnNapo").onclick = ()=>mostrarMapa("napo", ave);
 
-      function mostrarMapaHotspots(region){
-        const mapaDiv = document.getElementById("mapaHotspots");
-        mapaDiv.style.display = "block";
+    function mostrarMapa(region, aveActual){
+      const mapaDiv=document.getElementById("mapaHotspots");
+      mapaDiv.style.display="block";
+      if(mapaActual){ mapaActual.remove(); mapaActual=null; }
 
-        if(mapaActual) mapaActual.remove();
+      let centro=[0,0], zoom=10;
 
-        const centro = region==="quijos"?[-0.4583,-77.8935]:[-0.65,-77.7];
-        const zoom = region==="quijos"?13:8;
+      mapaActual = L.map("mapaHotspots");
 
-        mapaActual = L.map("mapaHotspots").setView(centro, zoom);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution:"© OpenStreetMap contributors" }).addTo(mapaActual);
 
-        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-          attribution: "© OpenStreetMap contributors"
-        }).addTo(mapaActual);
+      const mapLegend=document.getElementById("mapLegend");
+      let leyendaHTML = `<strong>${t.leyenda}:</strong><br>`;
 
-        const icons = {
-          observacion: L.icon({
-            iconUrl: '/img/icons/marker-icon-blue.png',
-            iconSize: [25,41],
-            iconAnchor: [12,41],
-            popupAnchor: [1,-34],
-            shadowUrl: '/img/icons/marker-icon-shadow.png',
-            shadowSize: [41,41],
-            shadowAnchor: [12,41]
-          }),
-          nido: L.icon({
-            iconUrl: '/img/icons/marker-icon-red.png',
-            iconSize: [25,41],
-            iconAnchor: [12,41],
-            popupAnchor: [1,-34],
-            shadowUrl: '/img/icons/marker-icon-shadow.png',
-            shadowSize: [41,41],
-            shadowAnchor: [12,41]
-          })
-        };
+      if(region==="quijos"){
+        const group = L.featureGroup();
+        aveActual.hotspots?.forEach(hs=>{
+          if(!Array.isArray(hs.coordenadas)) return;
+          const marker = L.circleMarker(hs.coordenadas,{radius:8,color:"blue",fillColor:"blue",fillOpacity:0.7})
+            .bindPopup(`<b>${idioma==="es"?hs.nombre_es:hs.nombre_en}</b><br>
+                        <a href="ficha.html?id=${hs.id_ave}">${idioma==="es"?'Ver ficha del ave':'View bird info'}</a>`);
+          marker.addTo(group);
+        });
+        group.addTo(mapaActual);
+        if(group.getLayers().length>0) mapaActual.fitBounds(group.getBounds().pad(0.3));
 
-        const markersGroup = L.featureGroup();
+        leyendaHTML += `<span class="color-box" style="background:blue"></span> ${idioma==="es"?aveActual.nombre_es:aveActual.nombre_en}`;
+        
+        const ruta=[[-0.4583,-77.8935],[-0.4630,-77.9080],[-0.4720,-77.9200]];
+        L.polyline(ruta,{weight:4,opacity:0.7,dashArray:"5,5",color:"green"}).addTo(mapaActual).bindPopup(t.ruta);
 
-        if(Array.isArray(ave.hotspots)){
-          ave.hotspots.forEach(hs=>{
-            const tipoIcono = hs.tipo==="nido"?"nido":"observacion";
-            const marker = L.marker(hs.coordenadas, {icon: icons[tipoIcono]})
-              .bindPopup(`<b>${idioma==="es"?hs.nombre_es:hs.nombre_en}</b><br>
-                          <a href="ficha.html?id=${hs.id_ave}">${idioma==="es"?'Ver ficha del ave':'View bird info'}</a>`);
-            marker.addTo(mapaActual);
-            markersGroup.addLayer(marker);
+      } else {
+        const colores = ["#1f78b4","#33a02c","#e31a1c","#ff7f00","#6a3d9a","#b15928","#a6cee3","#b2df8a"];
+        const markers = L.markerClusterGroup();
+        aves.forEach((a,index)=>{
+          const color = colores[index % colores.length];
+          a.hotspots?.forEach(hs=>{
+            if(!Array.isArray(hs.coordenadas)) return;
+            const marker = L.circleMarker(hs.coordenadas,{radius:8,color:color,fillColor:color,fillOpacity:0.7})
+              .bindPopup(`<b>${idioma==="es"?a.nombre_es:a.nombre_en}</b><br>
+                          <a href="ficha.html?id=${a.id_ave}">${idioma==="es"?'Ver ficha del ave':'View bird info'}</a>`);
+            markers.addLayer(marker);
           });
-        }
+          leyendaHTML += `<span class="color-box" style="background:${color}"></span> ${idioma==="es"?a.nombre_es:a.nombre_en}<br>`;
+        });
+        mapaActual.addLayer(markers);
 
-        if(markersGroup.getLayers().length>0){
-          mapaActual.fitBounds(markersGroup.getBounds().pad(0.2));
-        }
-
-        // Ruta Quijos
-        if(region==="quijos"){
-          const ruta=[[-0.4583,-77.8935],[-0.4630,-77.9080],[-0.4720,-77.9200]];
-          L.polyline(ruta, {color:"green", weight:4, opacity:0.7, dashArray:"5,5"}).addTo(mapaActual).bindPopup("Ruta principal");
+        if(markers.getLayers().length>0){
+          const bounds = L.featureGroup(markers.getLayers()).getBounds();
+          mapaActual.fitBounds(bounds.pad(0.2));
         }
       }
 
-      document.getElementById("btnQuijos").onclick = () => mostrarMapaHotspots("quijos");
-      document.getElementById("btnNapo").onclick = () => mostrarMapaHotspots("napo");
-      document.getElementById("btnOcultarmapa").onclick = () => {
-        document.getElementById("opcionesMapa").style.display="none";
-        document.getElementById("mapaHotspots").style.display="none";
-        document.getElementById("mapLegend").style.display="none";
-      };
+      mapLegend.innerHTML = leyendaHTML;
+    }
 
-    }).catch(err=>{
-      contenido.innerHTML = `<p>Error cargando datos</p>`;
-      console.error(err);
-    });
+  }).catch(err=>{ contenido.innerHTML="<p>Error cargando datos</p>"; console.error(err); });
+
 });
 </script>
 
 </body>
 </html>
+
+

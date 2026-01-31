@@ -1,8 +1,16 @@
 /* ==========================
    Bird Digital Guide - app.js
-   Versión corregida completa
+   Versión corregida completa y segura (2026)
 ========================== */
 
+/* ==========================
+   RESET SW y CACHE (temporal)
+========================== */
+
+
+/* ==========================
+   Variables globales
+========================== */
 let todasLasAves = [];
 let mapaActual = null; // mapa global
 
@@ -36,6 +44,14 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 
 /* ==========================
+   Actualizar títulos según idioma
+========================== */
+function actualizarTitulos(idioma) {
+  const tituloLista = document.getElementById("titulo-lista");
+  if (tituloLista) tituloLista.textContent = idioma === "es" ? "Listado de aves" : "Bird List";
+}
+
+/* ==========================
    Detectar página actual
 ========================== */
 function procesarPaginaActual(aves, idioma) {
@@ -46,24 +62,31 @@ function procesarPaginaActual(aves, idioma) {
   if (pathname.includes("listado") || pathname.endsWith("listado.html")) {
     mostrarListado(aves, idioma);
   } else if (pathname.includes("ficha") || pathname.endsWith("ficha.html")) {
-    const id = searchParams.get("id");
-    if (id === null) {
+    const idParam = searchParams.get("id");
+    if (!idParam) {
       mostrarMensajeError(idioma === "es" ? "No se especificó qué ave mostrar" : "No bird specified");
       return;
     }
-    const idNum = parseInt(id);
+    const idNum = parseInt(idParam);
     if (isNaN(idNum)) {
       mostrarMensajeError(idioma === "es" ? "ID debe ser un número" : "ID must be a number");
       return;
     }
-    mostrarFicha(aves, idioma, idNum);
+
+    const ave = aves.find(a => a.id_ave === idNum);
+    if (!ave) {
+      mostrarMensajeError(idioma === "es" ? "Ave no encontrada" : "Bird not found");
+      return;
+    }
+
+    mostrarFicha(aves, idioma, ave);
   } else {
     console.log("Página desconocida:", pathname);
   }
 }
 
 /* ==========================
-   Mostrar listado
+   Mostrar listado de aves
 ========================== */
 function mostrarListado(aves, idioma) {
   const contenido = document.getElementById("contenido");
@@ -85,7 +108,7 @@ function mostrarListado(aves, idioma) {
   ul.style.maxWidth = "600px";
   ul.style.margin = "0 auto";
 
-  aves.forEach((ave, index) => {
+  aves.forEach((ave) => {
     const li = document.createElement("li");
     li.style.margin = "12px 0";
     li.style.padding = "15px 20px";
@@ -127,7 +150,7 @@ function mostrarListado(aves, idioma) {
       li.style.boxShadow = "0 3px 10px rgba(0,0,0,0.1)";
     };
 
-    li.onclick = () => window.location.href = `ficha.html?id=${index}`;
+    li.onclick = () => window.location.href = `ficha.html?id=${ave.id_ave}`;
 
     ul.appendChild(li);
   });
@@ -139,14 +162,8 @@ function mostrarListado(aves, idioma) {
 /* ==========================
    Mostrar ficha de ave
 ========================== */
-function mostrarFicha(aves, idioma, id) {
+function mostrarFicha(aves, idioma, ave) {
   const contenido = document.getElementById("contenido");
-  if (id < 0 || id >= aves.length) {
-    mostrarMensajeError(idioma === "es" ? "Ave no encontrada" : "Bird not found");
-    return;
-  }
-
-  const ave = aves[id];
 
   contenido.innerHTML = `
     <div class="ficha">
@@ -165,9 +182,9 @@ function mostrarFicha(aves, idioma, id) {
       <p><strong>${idioma === "es" ? 'Población' : 'Population'}:</strong> ${idioma === "es" ? ave.poblacion_es : ave.poblacion_en}</p>
 
       <div class="btn-navegacion" style="text-align:center; margin-top:20px;">
-        <button class="btn" onclick="navegarAveAnterior(${id})" ${id === 0 ? 'disabled' : ''}>← ${idioma === "es" ? "Anterior" : "Previous"}</button>
+        <button class="btn" onclick="navegarAveAnterior(${ave.id_ave})">${idioma === "es" ? "← Anterior" : "← Previous"}</button>
         <a href="listado.html" class="btn">${idioma === "es" ? "Volver al listado" : "Back to list"}</a>
-        <button class="btn" onclick="navegarAveSiguiente(${id})" ${id === aves.length - 1 ? 'disabled' : ''}>${idioma === "es" ? "Siguiente" : "Next"} →</button>
+        <button class="btn" onclick="navegarAveSiguiente(${ave.id_ave})">${idioma === "es" ? "Siguiente →" : "Next →"}</button>
       </div>
 
       <div style="text-align:center; margin-top:15px;">
@@ -182,7 +199,6 @@ function mostrarFicha(aves, idioma, id) {
     </div>
   `;
 
-  // ===== Botones mapa =====
   document.getElementById("btnMapa").onclick = () => {
     const panel = document.getElementById("opcionesMapa");
     panel.style.display = panel.style.display === "none" ? "block" : "none";
@@ -196,13 +212,33 @@ function mostrarFicha(aves, idioma, id) {
 }
 
 /* ==========================
-   Mostrar mapa de hotspots
+   Navegación por ave
+========================== */
+function navegarAveAnterior(id_ave) {
+  const idx = todasLasAves.findIndex(a => a.id_ave === id_ave);
+  if (idx > 0) window.location.href = `ficha.html?id=${todasLasAves[idx - 1].id_ave}`;
+}
+function navegarAveSiguiente(id_ave) {
+  const idx = todasLasAves.findIndex(a => a.id_ave === id_ave);
+  if (idx < todasLasAves.length - 1) window.location.href = `ficha.html?id=${todasLasAves[idx + 1].id_ave}`;
+}
+
+/* ==========================
+   Mostrar mapa de hotspots (sin PNGs)
 ========================== */
 function mostrarMapaHotspots(region, ave) {
+  if (typeof L === "undefined") {
+    alert(localStorage.getItem("idioma") === "es" ? "El mapa no está disponible" : "Map not available");
+    return;
+  }
+
   const mapaDiv = document.getElementById("mapaHotspots");
   mapaDiv.style.display = "block";
 
-  if (mapaActual) mapaActual.remove();
+  if (mapaActual) {
+    mapaActual.remove();
+    mapaActual = null;
+  }
 
   const centro = region === "quijos" ? [-0.45, -77.88] : [-0.65, -77.7];
   const zoom = region === "quijos" ? 13 : 8;
@@ -213,91 +249,57 @@ function mostrarMapaHotspots(region, ave) {
     attribution: "© OpenStreetMap contributors"
   }).addTo(mapaActual);
 
-  const icons = {
-    observacion: L.icon({
-      iconUrl: '/img/icons/marker-icon-blue.png',
-      iconSize: [25,41],
-      iconAnchor: [12,41],
-      popupAnchor: [1,-34],
-      shadowUrl: '/img/icons/marker-icon-shadow.png',
-      shadowSize: [41,41],
-      shadowAnchor: [12,41]
-    }),
-    nido: L.icon({
-      iconUrl: '/img/icons/marker-icon-red.png',
-      iconSize: [25,41],
-      iconAnchor: [12,41],
-      popupAnchor: [1,-34],
-      shadowUrl: '/img/icons/marker-icon-shadow.png',
-      shadowSize: [41,41],
-      shadowAnchor: [12,41]
-    })
-  };
-
-  const markersGroup = L.featureGroup();
-
   if (Array.isArray(ave.hotspots)) {
+    const markersGroup = L.featureGroup();
     ave.hotspots.forEach(hs => {
-      const tipo = hs.tipo === "nido" ? "nido" : "observacion";
-      const marker = L.marker(hs.coordenadas, { icon: icons[tipo] })
-        .bindPopup(`<b>${localStorage.getItem("idioma")==="es"?hs.nombre_es:hs.nombre_en}</b><br>
-                    <a href="ficha.html?id=${hs.id_ave}">${localStorage.getItem("idioma")==="es"?'Ver ficha del ave':'View bird info'}</a>`);
-      marker.addTo(mapaActual);
-      markersGroup.addLayer(marker);
+      if (!Array.isArray(hs.coordenadas)) return;
+
+      const color = hs.tipo === "nido" ? "red" : "blue";
+
+      L.circleMarker(hs.coordenadas, {
+        radius: 8,
+        color: color,
+        fillColor: color,
+        fillOpacity: 0.7
+      })
+      .bindPopup(`<b>${localStorage.getItem("idioma") === "es" ? hs.nombre_es : hs.nombre_en}</b>
+                  <br><a href="ficha.html?id=${hs.id_ave}">
+                  ${localStorage.getItem("idioma") === "es" ? "Ver ficha del ave" : "View bird info"}</a>`)
+      .addTo(mapaActual)
+      .bringToFront();
+
+      markersGroup.addLayer(L.circleMarker(hs.coordenadas, {radius:0})); // dummy para fitBounds
     });
+
+    if (markersGroup.getLayers().length > 0) mapaActual.fitBounds(markersGroup.getBounds().pad(0.2));
   }
 
-  if (markersGroup.getLayers().length > 0) {
-    mapaActual.fitBounds(markersGroup.getBounds().pad(0.2));
-  }
-
-  // Ruta ejemplo
   if (region === "quijos") {
-    const ruta=[[-0.4583,-77.8935],[-0.4630,-77.9080],[-0.4720,-77.9200]];
-    L.polyline(ruta, {color:"green", weight:4, opacity:0.7, dashArray:"5,5"}).addTo(mapaActual).bindPopup("Ruta principal");
+    const ruta = [
+      [-0.4583, -77.8935],
+      [-0.4630, -77.9080],
+      [-0.4720, -77.9200]
+    ];
+    L.polyline(ruta, { weight: 4, opacity: 0.7, dashArray: "5,5" })
+      .addTo(mapaActual)
+      .bindPopup("Ruta principal");
   }
 }
 
 /* ==========================
-   Navegación aves
+   Mensajes de error
 ========================== */
-function navegarAveAnterior(idActual) {
-  if (idActual > 0) window.location.href = `ficha.html?id=${idActual - 1}`;
+function mostrarMensajeError(msg) {
+  const contenido = document.getElementById("contenido");
+  if (contenido) contenido.innerHTML = `<p style="text-align:center; color:red; margin-top:20px;">${msg}</p>`;
 }
-function navegarAveSiguiente(idActual) {
-  if (idActual < todasLasAves.length - 1) window.location.href = `ficha.html?id=${idActual + 1}`;
+function mostrarErrorCarga(idioma, err) {
+  const msg = idioma === "es" ? "Error cargando datos" : "Error loading data";
+  mostrarMensajeError(`${msg}: ${err}`);
 }
 
 /* ==========================
-   Títulos y mensajes
-========================== */
-function actualizarTitulos(idioma) {
-  const tituloHeader = document.getElementById("titulo-header");
-  if (tituloHeader) tituloHeader.textContent = idioma === "es" ? "Ficha del Ave" : "Bird Info";
-}
-
-function mostrarMensajeError(mensaje) {
-  const contenido = document.getElementById("contenido");
-  contenido.innerHTML = `<div style="text-align:center; padding:40px; color:red;">
-    <h3>Error</h3>
-    <p>${mensaje}</p>
-    <a href="listado.html" class="btn" style="margin-top:20px;">← Volver al listado</a>
-  </div>`;
-}
-
-function mostrarErrorCarga(idioma, error) {
-  const contenido = document.getElementById("contenido");
-  contenido.innerHTML = `<div style="text-align:center; padding:40px; color:red;">
-    <h3>${idioma === "es" ? "Error de conexión" : "Connection error"}</h3>
-    <p>${idioma === "es" ? "No se pudieron cargar los datos." : "Could not load data."}</p>
-    <p><strong>${idioma === "es" ? "Detalles:" : "Details:"}</strong> ${error.message}</p>
-    <p>${idioma === "es" ? "Verifica que el archivo data/aves.json exista." : "Check that data/aves.json file exists."}</p>
-    <a href="index.html" class="btn" style="margin-top:20px;">${idioma === "es" ? "Volver al inicio" : "Back to home"}</a>
-  </div>`;
-}
-
-/* ==========================
-   PWA Service Worker
+   PWA Service Worker (nuevo registro)
 ========================== */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
@@ -306,6 +308,7 @@ if ('serviceWorker' in navigator) {
       .catch(err => console.log('Error registrando SW:', err));
   });
 }
+
 
 
 

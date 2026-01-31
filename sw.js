@@ -1,4 +1,5 @@
-const CACHE_NAME = "bird-info-cache-v2";
+const CACHE_NAME = "bird-guide-v1";
+
 const urlsToCache = [
   "/",
   "/index.html",
@@ -11,11 +12,10 @@ const urlsToCache = [
   "/css/styles.css",
   "/js/app.js",
   "/data/aves.json",
+  "/manifest.json",
   "/img/icon-192.png",
   "/img/icon-512.png",
-  "/img/icons/marker-icon-blue.png",
-  "/img/icons/marker-icon-red.png",
-  "/img/icons/marker-icon-shadow.png",
+  "/img/aves/default.jpg",
   "/img/aves/gorrion_cuellirrubro.jpg",
   "/img/aves/aguila_andina.jpg",
   "/img/aves/gallo_pena_andino.jpg",
@@ -27,71 +27,83 @@ const urlsToCache = [
   "/img/aves/oropendola_lomo_rojizo.jpg",
   "/img/aves/urraca_verde.jpg",
   "/img/aves/avefria_tero.jpg",
-  "/img/aves/pato_torrentero.jpg",
-  "/img/aves/default.png"
+  "/img/aves/pato_torrentero.jpg"
 ];
 
-// Instalación SW
 self.addEventListener("install", event => {
-  console.log("SW: instalando...");
+  console.log("[SW] Instalando...");
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(cache => cache.addAll(urlsToCache))
-      .then(() => {
-        console.log("SW: cache completo");
-        return self.skipWaiting();
-      })
-      .catch(err => console.error("SW: error cacheando", err))
+      .then(() => self.skipWaiting())
+      .catch(err => console.error("[SW] Error cacheando archivos locales:", err))
   );
 });
 
-// Activación
 self.addEventListener("activate", event => {
-  console.log("SW: activando...");
+  console.log("[SW] Activando...");
   event.waitUntil(
     caches.keys().then(keys => 
-      Promise.all(keys.map(key => {
-        if(key !== CACHE_NAME) return caches.delete(key);
-      }))
+      Promise.all(
+        keys.map(key => {
+          if(key !== CACHE_NAME) return caches.delete(key);
+        })
+      )
     ).then(() => self.clients.claim())
   );
 });
 
-// Fetch
 self.addEventListener("fetch", event => {
   const requestURL = new URL(event.request.url);
 
-  // Tiles OpenStreetMap: cache dinámico
+  if(!requestURL.protocol.startsWith("http")) return;
+
+  // Tiles OSM: cache dinámico
   if(requestURL.origin.includes("tile.openstreetmap.org")) {
     event.respondWith(
       caches.match(event.request).then(response => {
-        return response || fetch(event.request).then(res =>
-          caches.open(CACHE_NAME).then(cache => {
-            cache.put(event.request, res.clone());
-            return res;
-          })
-        ).catch(() => new Response("Offline: tile no disponible", {status:503}));
+        if(response) return response;
+
+        return fetch(event.request).then(res => {
+          if(!res || !res.ok) return res;
+
+          const resClone = res.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(event.request, resClone));
+
+          return res;
+        }).catch(() => new Response("Offline: tile no disponible", {status:503}));
       })
     );
     return;
   }
 
-  // Resto de requests: cache primero
+  // Resto: cache primero
   event.respondWith(
-    caches.match(event.request).then(response => {
+    caches.match(event.request, {ignoreSearch:true}).then(response => {
       if(response) return response;
-      return fetch(event.request)
-        .then(res => caches.open(CACHE_NAME).then(cache => {
-          cache.put(event.request, res.clone());
-          return res;
-        }))
-        .catch(() => {
-          if(event.request.destination === "image") return caches.match("/img/aves/default.jpg");
-          if(event.request.destination === "document") return caches.match("/index.html");
-        });
+
+      return fetch(event.request).then(res => {
+        if(!res || !res.ok) return res;
+
+        const resClone = res.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(event.request, resClone));
+
+        return res;
+      }).catch(() => {
+        if(event.request.destination === "image") return caches.match("/img/aves/default.jpg");
+        if(event.request.destination === "document") return caches.match("/index.html");
+      });
     })
   );
 });
+
+
+
+
+
+
+
+
 
 
 
